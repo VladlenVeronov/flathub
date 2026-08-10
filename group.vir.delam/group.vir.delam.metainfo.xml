@@ -59,9 +59,23 @@
     <content_attribute id="social-info">moderate</content_attribute>
   </content_rating>
 
+  <branding>
+    <color type="primary" scheme_preference="dark">#1a1f2e</color>
+    <color type="primary" scheme_preference="light">#5b6af0</color>
+  </branding>
+
   <screenshots>
     <screenshot type="default">
-      <caption>Dashboard with project list</caption>
+      <caption>Dashboard — project list with progress</caption>
+      <image type="source">https://delam.vir.group/screenshots/dashboard.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Project activity feed with team members</caption>
+      <image type="source">https://delam.vir.group/screenshots/project-activity.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Project members and roles</caption>
+      <image type="source">https://delam.vir.group/screenshots/project-members.png</image>
     </screenshot>
   </screenshots>
 

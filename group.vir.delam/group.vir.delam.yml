@@ -19,11 +19,13 @@ modules:
   - name: delam
     buildsystem: simple
     build-commands:
-      - mkdir -p /app/delam /app/bin
+      # Flutter needs data/ and lib/ next to the executable (RPATH=$ORIGIN/lib)
+      - mkdir -p /app/delam
       - install -Dm755 delam /app/delam/delam
-      - mkdir -p /app/delam/data
-      - cp -r data/. /app/delam/data/
+      - cp -r data /app/delam/data
       - cp -r lib /app/delam/lib
+      # Wrapper script so flatpak finds the command
+      - mkdir -p /app/bin
       - printf '#!/bin/sh\nexec /app/delam/delam "$@"\n' > /app/bin/delam-wrapper
       - chmod +x /app/bin/delam-wrapper
       - install -Dm644 group.vir.delam.desktop /app/share/applications/group.vir.delam.desktop
@@ -36,22 +38,9 @@ modules:
       - type: archive
         url: https://delam.vir.group/releases/v0.1.0/delam-to-0.1.0-linux-x86_64.tar.gz
         sha256: c6a0c3eaea544248dc92dec3c70a21f530c6762fa8af609aae81f9e51c7e8ed7
-        strip-components: 1
       - type: file
-        path: group.vir.delam.desktop
+        path: ../linux/packaging/group.vir.delam.desktop
       - type: file
-        path: group.vir.delam.metainfo.xml
-      - type: file
-        path: group.vir.delam-16.png
-      - type: file
-        path: group.vir.delam-32.png
-      - type: file
-        path: group.vir.delam-48.png
-      - type: file
-        path: group.vir.delam-64.png
-      - type: file
-        path: group.vir.delam-128.png
-      - type: file
-        path: group.vir.delam-256.png
-      - type: file
-        path: group.vir.delam-512.png
+        path: ../linux/packaging/group.vir.delam.metainfo.xml
+      - type: dir
+        path: ../linux/packaging/icons
